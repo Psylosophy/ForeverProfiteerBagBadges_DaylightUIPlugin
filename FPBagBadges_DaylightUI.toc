@@ -6,7 +6,7 @@
 ## Author: Psylosophy
 ## Version: @project-version@
 ## X-Curse-Project-ID: 1875313
-## IconTexture: Interface\AddOns\FPBagBadges_DaylightUI\logo.png
+## IconTexture: Interface\AddOns\FPBagBadges_DaylightUI\Media\logo.png
 ## Dependencies: DaylightUI, DaylightUI_Bags, ForeverProfiteer
 ## SavedVariables: DaylightUIFP_DB
 
