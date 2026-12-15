@@ -2,6 +2,16 @@
 
 All notable changes to **FP Bag Badges — DaylightUI Plugin** are documented in this file.
 
+## [1.3.0] - 2026-12-15
+
+### Added
+- **GitHub Actions Release Workflow:** Added automated packaging and CurseForge publishing workflow via BigWigsMods packager.
+- **Media Asset Restructuring:** Added standard addon icon and reorganized media assets under `Media/` folder.
+
+### Changed
+- **Asset Paths:** Updated TOC IconTexture path and README image references to point to packaged `Media/` assets.
+- **Documentation Requirements:** Clarified DaylightUI and DaylightUI_Bags module requirements in the README.
+
 ## [1.2.2] - 2026-12-14
 
 ### Documentation
