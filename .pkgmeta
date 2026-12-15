@@ -1,4 +1,4 @@
-package-as: FPBadges_DaylightUI
+package-as: FPBagBadges_DaylightUI
 
 ignore:
   - .github
