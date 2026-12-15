@@ -21,8 +21,7 @@ A lightweight World of Warcraft addon that displays **Forever Profiteer** item-a
 
 ## Requirements
 
-- **DaylightUI**
-- **DaylightUI_Bags**
+- **DaylightUI** (with **DaylightUI_Bags** module enabled)
 - **Forever Profiteer**
 
 The addon declares all three as required dependencies in its `.toc` file.
