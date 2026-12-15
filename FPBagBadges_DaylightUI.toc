@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: FP Bag Badges  (DaylightUI Plugin)
+## Category: DaylightUI Plugins
+## Group: FPBagBadges_DaylightUI
+## Notes: Displays Forever Profiteer action badges (AH, DE, V, K) on DaylightUI bag slots.
+## Author: Psylosophy
+## Version: 1.2.2
+## IconTexture: Interface\AddOns\FPBagBadges_DaylightUI\logo.png
+## Dependencies: DaylightUI, DaylightUI_Bags, ForeverProfiteer
+## SavedVariables: DaylightUIFP_DB
+
+Core.lua
+Options.lua
