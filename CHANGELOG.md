@@ -2,6 +2,15 @@
 
 All notable changes to **FP Bag Badges — DaylightUI Plugin** are documented in this file.
 
+## [1.3.1] - 2026-12-15
+
+### Added
+- **Vendor Fallback Option:** Added a configurable **Vendor fallback** toggle (enabled by default) and a distinct `V!` badge category for items with low Auction House sell-through or deposit risk (`slowVendor` / negative `slowWorth`).
+- **Documentation & Screenshots:** Added detailed feature documentation and screenshots illustrating vendor fallback behavior and settings.
+
+### Changed
+- **Suggested Action Logic:** Updated valuation logic in `Core.lua` to factor in item sell-through and deposit risk against AH net return when vendor fallback is active.
+
 ## [1.3.0] - 2026-12-15
 
 ### Added
