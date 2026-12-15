@@ -8,7 +8,7 @@ end
 local PLUGIN_ID = "ForeverProfiteerBadges"
 local MODULE_ID = ns.MODULE_ID or "ForeverProfiteerBadges"
 
-local pluginIcon = "Interface\\AddOns\\ForeverProfiteer\\Media\\icon.png"
+local pluginIcon = "Interface\\AddOns\\FPBagBadges_DaylightUI\\Media\\icon.png"
 if C_AddOns and C_AddOns.IsAddOnLoaded and not C_AddOns.IsAddOnLoaded("ForeverProfiteer") then
     pluginIcon = "Interface\\Icons\\INV_Misc_Coin_02"
 end
@@ -33,7 +33,7 @@ local function syncFromDaylight(key)
                 db[key] = val
             end
         else
-            for _, k in ipairs({ "enabled", "corner", "fontSize" }) do
+            for _, k in ipairs({ "enabled", "vendorFallback", "corner", "fontSize" }) do
                 local ok, val = pcall(DaylightUI.API.GetSetting, MODULE_ID, k)
                 if ok and val ~= nil then
                     db[k] = val
@@ -177,6 +177,13 @@ DaylightUI:RegisterModule(MODULE_ID, {
                                 key = "enabled",
                                 label = "Show bag badges",
                                 desc = "Display suggested action letters on DaylightUI bag slots.",
+                            },
+                            {
+                                type = "toggle",
+                                key = "vendorFallback",
+                                label = "Vendor fallback",
+                                desc = "When enabled, items with low Auction House sell-through or high deposit risk fall back to Vendor (shown as a distinct V! badge) instead of recommending AH. When disabled, raw AH value is used.",
+                                disabled = off,
                             },
                             {
                                 type = "dropdown",

@@ -16,8 +16,9 @@ ns.CORNERS = {
 ns.CATEGORIES = {
     { key = "ah",     label = "Auction House (AH)", defaultText = "AH", defaultColor = { 0.37, 0.89, 0.54, 1 } },
     { key = "de",     label = "Disenchant (DE)",    defaultText = "DE", defaultColor = { 0.78, 0.61, 1.00, 1 } },
-    { key = "vendor", label = "Vendor (V)",         defaultText = "V",  defaultColor = { 0.85, 0.85, 0.89, 1 } },
-    { key = "keep",   label = "Keep (K)",           defaultText = "K",  defaultColor = { 0.40, 0.75, 1.00, 1 } },
+    { key = "vendor",          label = "Vendor (V)",                   defaultText = "V",  defaultColor = { 0.85, 0.85, 0.89, 1 } },
+    { key = "vendor_fallback", label = "Vendor Fallback (V!)",         defaultText = "V!", defaultColor = { 1.00, 0.72, 0.30, 1 } },
+    { key = "keep",            label = "Keep (K)",                     defaultText = "K",  defaultColor = { 0.40, 0.75, 1.00, 1 } },
 }
 
 local function copyColor(c)
@@ -39,6 +40,7 @@ function ns.GetDefaults()
     end
     return {
         enabled = true,
+        vendorFallback = true,
         corner = "top_left",
         fontSize = ns.DEFAULT_FONT_SIZE,
         colors = colors,
@@ -53,6 +55,9 @@ function ns.EnsureDB()
     end
     if DaylightUIFP_DB.enabled == nil then
         DaylightUIFP_DB.enabled = defs.enabled
+    end
+    if DaylightUIFP_DB.vendorFallback == nil then
+        DaylightUIFP_DB.vendorFallback = defs.vendorFallback
     end
     if type(DaylightUIFP_DB.corner) ~= "string" then
         DaylightUIFP_DB.corner = defs.corner
@@ -99,6 +104,10 @@ end
 
 function ns.IsEnabled()
     return ns.GetSetting("enabled", true) ~= false
+end
+
+function ns.IsVendorFallbackEnabled()
+    return ns.GetSetting("vendorFallback", true) ~= false
 end
 
 function ns.GetCorner()
@@ -174,6 +183,7 @@ local function GetSuggestedAction(details)
     local vkey = (U and U.VersionKey and U.VersionKey(link)) or nil
     local vendor = (U and U.Positive and U.Positive(info.sellPrice)) or ((info.sellPrice and info.sellPrice > 0) and info.sellPrice or nil)
     local ahNet
+    local ahRejected = false
 
     if not bound and P then
         local saleAt = FP.Analyzer and FP.Analyzer.SaleAt
@@ -187,11 +197,20 @@ local function GetSuggestedAction(details)
                     pick = o
                 end
             end
-            if pick and pick.ok and pick.ah and pick.ah > 0 then
-                ahNet = pick.ah
+            if pick and pick.ah and pick.ah > 0 then
+                local isSlowVendor = (pick.slowVendor == true) or (type(pick.slowWorth) == "number" and pick.slowWorth < 0)
+                if isSlowVendor or (pick.ok == false) then
+                    if ns.IsVendorFallbackEnabled() then
+                        ahRejected = true
+                    else
+                        ahNet = pick.ah
+                    end
+                else
+                    ahNet = pick.ah
+                end
             end
         end
-        if not ahNet and P.Sell then
+        if not ahNet and not ahRejected and P.Sell then
             local ahEach = P.Sell(id, vkey)
             if ahEach and ahEach > 0 then
                 local cut = (P.AHCut and P.AHCut()) or 0.05
@@ -202,7 +221,7 @@ local function GetSuggestedAction(details)
 
     local best, bestV = nil, 0
     if vendor and vendor > bestV then
-        best, bestV = "vendor", vendor
+        best, bestV = (ahRejected and "vendor_fallback" or "vendor"), vendor
     end
     if ahNet and ahNet > bestV then
         best, bestV = "ah", ahNet
