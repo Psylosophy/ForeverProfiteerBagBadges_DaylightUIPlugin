@@ -1,6 +1,6 @@
 # FP Bag Badges - DaylightUI Plugin
 
-![FP Bag Badges - DaylightUI Plugin](logo.png)
+![FP Bag Badges - DaylightUI Plugin](Media\logo.png)
 A lightweight World of Warcraft addon that displays **Forever Profiteer** item-action badges on bag slots through the Baganator corner-widget API used by DaylightUI.
 
 ## Features

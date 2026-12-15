@@ -8,7 +8,7 @@ end
 local PLUGIN_ID = "ForeverProfiteerBadges"
 local MODULE_ID = ns.MODULE_ID or "ForeverProfiteerBadges"
 
-local pluginIcon = "Interface\\AddOns\\ForeverProfiteer\\Media\\Icon"
+local pluginIcon = "Interface\\AddOns\\ForeverProfiteer\\Media\\icon.png"
 if C_AddOns and C_AddOns.IsAddOnLoaded and not C_AddOns.IsAddOnLoaded("ForeverProfiteer") then
     pluginIcon = "Interface\\Icons\\INV_Misc_Coin_02"
 end

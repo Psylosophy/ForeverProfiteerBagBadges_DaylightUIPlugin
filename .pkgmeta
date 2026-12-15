@@ -1,0 +1,5 @@
+package-as: FPBadges_DaylightUI
+
+ignore:
+  - .github
+  - .gitignore
