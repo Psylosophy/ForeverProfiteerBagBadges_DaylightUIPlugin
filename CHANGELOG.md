@@ -11,7 +11,7 @@ All notable changes to **FP Bag Badges — DaylightUI Plugin** are documented in
 ### Changed
 - **API Integration Update:** Updated settings synchronization to use DaylightUI's API `For(PLUGIN_ID).Set` method.
 - **Slash Command Feedback:** Refined `/fpbags` chat feedback message prefix and behavior.
-- **Options UI Layout:** Enhanced color picker row layout and styling within the DaylightUI options menu.
+- **Settings Layout:** General and Category Colors sit side by side; category rows use DaylightUI text and card colors.
 
 ## [1.3.1] - 2026-12-15
 
