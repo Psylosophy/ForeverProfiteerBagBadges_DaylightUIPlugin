@@ -1,3 +1,18 @@
+# Changelog
+
+All notable changes to **FP Bag Badges — DaylightUI Plugin** are documented in this file.
+
+## [1.3.2] - 2026-12-16
+
+### Added
+- **Options Banner & Gradient Styling:** Added custom gradient banner artwork (`AuroraGlow.tga`) and stylized header/rail text branding in the DaylightUI options panel.
+- **Packager Manual Changelog Config:** Configured `.pkgmeta` to use `CHANGELOG.md` for CurseForge releases.
+
+### Changed
+- **API Integration Update:** Updated settings synchronization to use DaylightUI's API `For(PLUGIN_ID).Set` method.
+- **Slash Command Feedback:** Refined `/fpbags` chat feedback message prefix and behavior.
+- **Options UI Layout:** Enhanced color picker row layout and styling within the DaylightUI options menu.
+
 ## [1.3.1] - 2026-12-15
 
 ### Added
