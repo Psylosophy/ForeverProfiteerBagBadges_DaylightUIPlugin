@@ -3,3 +3,7 @@ package-as: FPBagBadges_DaylightUI
 ignore:
   - .github
   - .gitignore
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

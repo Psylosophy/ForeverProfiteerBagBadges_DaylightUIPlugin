@@ -1,7 +1,3 @@
-# Changelog
-
-All notable changes to **FP Bag Badges — DaylightUI Plugin** are documented in this file.
-
 ## [1.3.1] - 2026-12-15
 
 ### Added

@@ -1,6 +1,7 @@
 local ADDON, ns = ...
 DaylightUIFP_NS = ns
 
+ns.PLUGIN_ID = "ForeverProfiteerBadges"
 ns.MODULE_ID = "ForeverProfiteerBadges"
 ns.MIN_FONT_SIZE = 8
 ns.MAX_FONT_SIZE = 18
@@ -97,8 +98,9 @@ end
 function ns.SetSetting(key, val)
     local db = ns.EnsureDB()
     db[key] = val
-    if type(DaylightUI) == "table" and DaylightUI.API and type(DaylightUI.API.SetSetting) == "function" then
-        pcall(DaylightUI.API.SetSetting, ns.MODULE_ID, key, val)
+    local api = type(DaylightUI) == "table" and DaylightUI.API
+    if api and type(api.For) == "function" then
+        api.For(ns.PLUGIN_ID).Set(ns.MODULE_ID, key, val)
     end
 end
 
@@ -323,16 +325,14 @@ SlashCmdList["DAYLIGHTUIFP"] = function(msg)
         nextState = true
     elseif msg == "off" then
         nextState = false
-    elseif msg == "" then
-        nextState = not ns.IsEnabled()
     else
         nextState = not ns.IsEnabled()
     end
 
     ns.SetSetting("enabled", nextState)
-    local state = nextState and "|cff5ee38aON|r" or "|cffff6b6bOFF|r"
-    print("|cff8f7cffDaylightUI - Forever Profiteer:|r Bag badges " .. state)
     ns.RefreshBags()
+    local state = nextState and "|cff5ee38aON|r" or "|cffff6b6bOFF|r"
+    print("|cff4de8d0FP Bag Badges:|r Bag badges " .. state)
 end
 
 local loader = CreateFrame("Frame")
